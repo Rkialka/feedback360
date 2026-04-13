@@ -1,65 +1,74 @@
-import Image from "next/image";
+import Link from "next/link";
 
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
+    <main className="min-h-screen flex flex-col items-center justify-center px-4 py-16" style={{ backgroundColor: "#0E0C08" }}>
+      <div className="w-full max-w-2xl">
+        <div className="mb-10 text-center">
+          <h1 className="text-3xl font-bold mb-2" style={{ color: "#F5F0E8" }}>
+            Renato Kialka
           </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+          <p className="text-base" style={{ color: "#9A9488" }}>
+            Escolha o tipo de avaliação que deseja fazer
           </p>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+          <Link href="/curriculo" className="block">
+            <div
+              className="rounded-[12px] border p-8 h-full flex flex-col justify-between"
+              style={{ backgroundColor: "#1A1916", borderColor: "#2E2C28" }}
+            >
+              <div>
+                <div className="w-10 h-10 rounded-lg flex items-center justify-center mb-4" style={{ backgroundColor: "rgba(232,74,28,0.1)" }}>
+                  <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                    <path d="M4 4h12M4 8h12M4 12h8" stroke="#E84A1C" strokeWidth="1.5" strokeLinecap="round"/>
+                  </svg>
+                </div>
+                <h2 className="text-lg font-semibold mb-2" style={{ color: "#F5F0E8" }}>
+                  Avaliação de currículo
+                </h2>
+                <p className="text-sm leading-relaxed" style={{ color: "#9A9488" }}>
+                  Avalie as competências, realizações e perfil descritos no currículo do Renato com base na sua experiência com ele.
+                </p>
+              </div>
+              <div className="mt-6 flex items-center justify-between">
+                <span className="text-xs" style={{ color: "#5C5A54" }}>~3 minutos</span>
+                <span className="text-sm font-medium" style={{ color: "#E84A1C" }}>Avaliar →</span>
+              </div>
+            </div>
+          </Link>
+
+          <Link href="/feedback" className="block">
+            <div
+              className="rounded-[12px] border p-8 h-full flex flex-col justify-between"
+              style={{ backgroundColor: "#1A1916", borderColor: "#2E2C28" }}
+            >
+              <div>
+                <div className="w-10 h-10 rounded-lg flex items-center justify-center mb-4" style={{ backgroundColor: "rgba(232,74,28,0.1)" }}>
+                  <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                    <path d="M10 2C5.58 2 2 5.13 2 9c0 2.38 1.19 4.47 3 5.74V17l2.89-1.45C8.56 15.83 9.26 16 10 16c4.42 0 8-3.13 8-7s-3.58-7-8-7z" stroke="#E84A1C" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
+                  </svg>
+                </div>
+                <h2 className="text-lg font-semibold mb-2" style={{ color: "#F5F0E8" }}>
+                  Feedback 360
+                </h2>
+                <p className="text-sm leading-relaxed" style={{ color: "#9A9488" }}>
+                  Compartilhe sua percepção honesta sobre os pontos fortes, áreas de melhoria e o ambiente ideal para o Renato.
+                </p>
+              </div>
+              <div className="mt-6 flex items-center justify-between">
+                <span className="text-xs" style={{ color: "#5C5A54" }}>~5 minutos</span>
+                <span className="text-sm font-medium" style={{ color: "#E84A1C" }}>Responder →</span>
+              </div>
+            </div>
+          </Link>
         </div>
-      </main>
-    </div>
+
+        <p className="text-center text-xs mt-8" style={{ color: "#5C5A54" }}>
+          Respostas 100% anônimas. Nenhum dado de identificação é coletado.
+        </p>
+      </div>
+    </main>
   );
 }

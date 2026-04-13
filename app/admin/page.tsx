@@ -23,14 +23,14 @@ export default function AdminLoginPage() {
 
       if (!res.ok) {
         const data = await res.json();
-        setError(data.error || "Senha incorreta");
+        setError(data.error || "Incorrect password");
         setLoading(false);
         return;
       }
 
       router.push("/admin/curriculo");
     } catch {
-      setError("Erro de conexão. Tente novamente.");
+      setError("Connection error. Please try again.");
       setLoading(false);
     }
   };
@@ -42,19 +42,19 @@ export default function AdminLoginPage() {
           Admin
         </h1>
         <p className="text-sm text-center mb-8" style={{ color: "#9A9488" }}>
-          Acesso restrito
+          Restricted access
         </p>
 
         <div className="rounded-[12px] border p-6" style={{ backgroundColor: "#1A1916", borderColor: "#2E2C28" }}>
           <form onSubmit={handleSubmit}>
             <label className="block mb-1 text-sm font-medium" style={{ color: "#F5F0E8" }}>
-              Senha
+              Password
             </label>
             <input
               type="password"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
-              placeholder="Digite a senha..."
+              placeholder="Enter password..."
               className="w-full rounded-[8px] border px-3 py-2 text-sm mb-4 focus:outline-none focus:ring-1"
               style={{
                 backgroundColor: "#0E0C08",
@@ -74,7 +74,7 @@ export default function AdminLoginPage() {
               className="w-full rounded-[12px] py-2.5 text-sm font-semibold transition-opacity disabled:opacity-60"
               style={{ backgroundColor: "#E84A1C", color: "#F5F0E8" }}
             >
-              {loading ? "Entrando..." : "Entrar"}
+              {loading ? "Signing in..." : "Sign in"}
             </button>
           </form>
         </div>

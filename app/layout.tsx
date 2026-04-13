@@ -8,8 +8,8 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: "Feedback 360 — Renato Kialka",
-  description: "Avaliação de currículo e feedback 360 para Renato Kialka",
+  title: "360 Feedback — Renato Kialka",
+  description: "Resume evaluation and 360 feedback for Renato Kialka",
 };
 
 export default function RootLayout({
@@ -18,7 +18,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="pt-BR" className={`${inter.variable} h-full`}>
+    <html lang="en" className={`${inter.variable} h-full`}>
       <body className="min-h-full" style={{ backgroundColor: "#0E0C08", color: "#F5F0E8", fontFamily: "Inter, sans-serif" }}>
         {children}
       </body>

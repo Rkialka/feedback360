@@ -13,32 +13,32 @@ type Question = {
 const questions: Question[] = [
   {
     key: "q1",
-    label: "Quais são as 3 coisas que o Renato faz melhor do que a maioria?",
-    hint: "Seja específico — exemplos concretos valem mais que elogios genéricos",
+    label: "What are the 3 things Renato does better than most people?",
+    hint: "Be specific — concrete examples are worth more than generic praise",
     required: true,
   },
   {
     key: "q2",
-    label: "Se você pudesse mudar uma coisa no jeito dele trabalhar, o que seria?",
-    hint: "Feedback honesto é o mais valioso. Não precisa suavizar.",
+    label: "If you could change one thing about how he works, what would it be?",
+    hint: "Honest feedback is the most valuable. No need to soften it.",
     required: true,
   },
   {
     key: "q3",
-    label: "Em que tipo de ambiente/empresa ele prospera de verdade?",
-    hint: "Pense em cultura, estágio da empresa, tamanho do time, ritmo",
+    label: "What type of environment or company does he truly thrive in?",
+    hint: "Think about culture, company stage, team size, pace",
     required: true,
   },
   {
     key: "q4",
-    label: "Se você pudesse colocá-lo em qualquer cargo ou empresa, onde seria?",
-    hint: "Sem limitações — pode ser um tipo de empresa, cargo específico ou contexto",
+    label: "If you could place him in any role or company, where would it be?",
+    hint: "No limits — can be a type of company, a specific role, or a context",
     required: true,
   },
   {
     key: "q5",
-    label: "Algo mais que queira compartilhar?",
-    hint: "Opcional",
+    label: "Anything else you want to share?",
+    hint: "Optional",
     required: false,
   },
 ];
@@ -63,7 +63,7 @@ export default function FeedbackPage() {
     const newErrors: Record<string, string> = {};
     questions.filter((q) => q.required).forEach((q) => {
       if (!values[q.key].trim()) {
-        newErrors[q.key] = "Este campo é obrigatório";
+        newErrors[q.key] = "This field is required";
       }
     });
     return newErrors;
@@ -97,14 +97,14 @@ export default function FeedbackPage() {
 
       if (!res.ok) {
         const data = await res.json();
-        setSubmitError(data.error || "Erro ao enviar feedback");
+        setSubmitError(data.error || "Error submitting feedback");
         setLoading(false);
         return;
       }
 
       router.push("/obrigado");
     } catch {
-      setSubmitError("Erro de conexão. Tente novamente.");
+      setSubmitError("Connection error. Please try again.");
       setLoading(false);
     }
   };
@@ -113,12 +113,12 @@ export default function FeedbackPage() {
     <main className="min-h-screen px-4 py-12" style={{ backgroundColor: "#0E0C08" }}>
       <div className="max-w-2xl mx-auto">
         <div className="mb-8">
-          <a href="/" className="text-sm" style={{ color: "#9A9488" }}>← Voltar</a>
+          <a href="/" className="text-sm" style={{ color: "#9A9488" }}>← Back</a>
           <h1 className="text-2xl font-bold mt-4 mb-1" style={{ color: "#F5F0E8" }}>
-            Feedback 360
+            360 Feedback
           </h1>
           <p className="text-sm" style={{ color: "#9A9488" }}>
-            Suas respostas são anônimas. Seja honesto — esse tipo de feedback é raro e valioso.
+            Your answers are anonymous. Be honest — this kind of feedback is rare and valuable.
           </p>
         </div>
 
@@ -134,7 +134,7 @@ export default function FeedbackPage() {
                   <span className="text-sm font-medium" style={{ color: "#F5F0E8" }}>
                     {index + 1}. {q.label}
                     {!q.required && (
-                      <span className="font-normal ml-1" style={{ color: "#5C5A54" }}>(opcional)</span>
+                      <span className="font-normal ml-1" style={{ color: "#5C5A54" }}>(optional)</span>
                     )}
                   </span>
                 </label>
@@ -143,7 +143,7 @@ export default function FeedbackPage() {
                   value={values[q.key]}
                   onChange={(e) => handleChange(q.key, e.target.value)}
                   rows={4}
-                  placeholder="Sua resposta..."
+                  placeholder="Your answer..."
                   className="w-full rounded-[8px] border px-3 py-2 text-sm resize-none focus:outline-none focus:ring-1"
                   style={{
                     backgroundColor: "#0E0C08",
@@ -168,7 +168,7 @@ export default function FeedbackPage() {
             className="w-full mt-6 rounded-[12px] py-3 text-sm font-semibold transition-opacity disabled:opacity-60"
             style={{ backgroundColor: "#E84A1C", color: "#F5F0E8" }}
           >
-            {loading ? "Enviando..." : "Enviar feedback"}
+            {loading ? "Submitting..." : "Submit feedback"}
           </button>
         </form>
       </div>

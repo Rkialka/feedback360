@@ -14,16 +14,16 @@ type Feedback = {
 };
 
 const questionLabels: Record<string, string> = {
-  q1: "Quais são as 3 coisas que o Renato faz melhor do que a maioria?",
-  q2: "Se você pudesse mudar uma coisa no jeito dele trabalhar, o que seria?",
-  q3: "Em que tipo de ambiente/empresa ele prospera de verdade?",
-  q4: "Se você pudesse colocá-lo em qualquer cargo ou empresa, onde seria?",
-  q5: "Algo mais que queira compartilhar?",
+  q1: "What are the 3 things Renato does better than most people?",
+  q2: "If you could change one thing about how he works, what would it be?",
+  q3: "What type of environment or company does he truly thrive in?",
+  q4: "If you could place him in any role or company, where would it be?",
+  q5: "Anything else you want to share?",
 };
 
 function formatDate(iso: string): string {
   const d = new Date(iso);
-  return d.toLocaleDateString("pt-BR", { day: "2-digit", month: "2-digit", year: "numeric", hour: "2-digit", minute: "2-digit" });
+  return d.toLocaleDateString("en-US", { month: "2-digit", day: "2-digit", year: "numeric", hour: "2-digit", minute: "2-digit" });
 }
 
 export default function AdminFeedbackPage() {
@@ -41,14 +41,14 @@ export default function AdminFeedbackPage() {
         if (data.error) { setError(data.error); return; }
         setFeedbacks(data.data || []);
       })
-      .catch(() => setError("Erro ao carregar dados"))
+      .catch(() => setError("Error loading data"))
       .finally(() => setLoading(false));
   }, [router]);
 
   if (loading) {
     return (
       <div className="flex items-center justify-center min-h-[60vh]" style={{ color: "#9A9488" }}>
-        Carregando...
+        Loading...
       </div>
     );
   }
@@ -75,7 +75,7 @@ export default function AdminFeedbackPage() {
   return (
     <main className="px-4 py-8 max-w-3xl mx-auto" style={{ backgroundColor: "#0E0C08" }}>
       <h1 className="text-xl font-bold mb-6" style={{ color: "#F5F0E8" }}>
-        Feedback 360
+        360 Feedback
       </h1>
 
       {/* Stats */}
@@ -85,13 +85,13 @@ export default function AdminFeedbackPage() {
           <p className="text-2xl font-bold" style={{ color: "#F5F0E8" }}>{total}</p>
         </div>
         <div className="rounded-[12px] border p-4" style={{ backgroundColor: "#1A1916", borderColor: "#2E2C28" }}>
-          <p className="text-xs mb-1" style={{ color: "#9A9488" }}>Mais recente</p>
+          <p className="text-xs mb-1" style={{ color: "#9A9488" }}>Latest</p>
           <p className="text-sm font-medium" style={{ color: "#F5F0E8" }}>
             {latest ? formatDate(latest) : "—"}
           </p>
         </div>
         <div className="rounded-[12px] border p-4" style={{ backgroundColor: "#1A1916", borderColor: "#2E2C28" }}>
-          <p className="text-xs mb-1" style={{ color: "#9A9488" }}>Com pergunta 5</p>
+          <p className="text-xs mb-1" style={{ color: "#9A9488" }}>With Q5</p>
           <p className="text-2xl font-bold" style={{ color: "#F5F0E8" }}>{withQ5}</p>
         </div>
       </div>
@@ -121,16 +121,16 @@ export default function AdminFeedbackPage() {
         <p className="text-sm" style={{ color: "#F5F0E8" }}>{questionLabels[activeTab]}</p>
         {activeTab === "q5" && (
           <p className="text-xs mt-1" style={{ color: "#5C5A54" }}>
-            {activeResponses.length} de {total} respostas incluem esta resposta
+            {activeResponses.length} of {total} responses include this answer
           </p>
         )}
       </div>
 
       {/* Responses */}
       {total === 0 ? (
-        <p className="text-sm" style={{ color: "#5C5A54" }}>Nenhuma resposta ainda.</p>
+        <p className="text-sm" style={{ color: "#5C5A54" }}>No responses yet.</p>
       ) : activeResponses.length === 0 ? (
-        <p className="text-sm" style={{ color: "#5C5A54" }}>Nenhuma resposta para esta pergunta.</p>
+        <p className="text-sm" style={{ color: "#5C5A54" }}>No responses for this question.</p>
       ) : (
         <div className="flex flex-col gap-3">
           {activeResponses.map((f, i) => {
@@ -138,7 +138,7 @@ export default function AdminFeedbackPage() {
             return (
               <div key={f.id} className="rounded-[12px] border p-4" style={{ backgroundColor: "#1A1916", borderColor: "#2E2C28" }}>
                 <div className="flex items-center justify-between mb-3">
-                  <span className="text-xs" style={{ color: "#9A9488" }}>Resposta #{total - i}</span>
+                  <span className="text-xs" style={{ color: "#9A9488" }}>Response #{total - i}</span>
                   <span className="text-xs" style={{ color: "#5C5A54" }}>{formatDate(f.created_at)}</span>
                 </div>
                 <p className="text-sm leading-relaxed whitespace-pre-wrap" style={{ color: "#F5F0E8" }}>

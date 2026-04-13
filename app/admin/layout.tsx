@@ -7,7 +7,6 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
   const pathname = usePathname();
   const router = useRouter();
 
-  // Don't show nav on login page
   if (pathname === "/admin") {
     return <>{children}</>;
   }
@@ -33,7 +32,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
               color: pathname === "/admin/curriculo" ? "#F5F0E8" : "#9A9488",
             }}
           >
-            Currículo
+            Resume
           </Link>
           <Link
             href="/admin/feedback"
@@ -43,7 +42,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
               color: pathname === "/admin/feedback" ? "#F5F0E8" : "#9A9488",
             }}
           >
-            Feedback 360
+            360 Feedback
           </Link>
         </div>
 
@@ -52,7 +51,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
           className="px-3 py-1.5 rounded-[8px] text-xs font-medium transition-opacity"
           style={{ color: "#9A9488", border: "1px solid #2E2C28" }}
         >
-          Sair
+          Sign out
         </button>
       </nav>
 

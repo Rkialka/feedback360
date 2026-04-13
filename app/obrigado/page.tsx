@@ -22,10 +22,10 @@ export default function ObrigadoPage() {
         </div>
 
         <h1 className="text-3xl font-bold mb-3" style={{ color: "#F5F0E8" }}>
-          Enviado.
+          Submitted.
         </h1>
         <p className="text-base leading-relaxed mb-8" style={{ color: "#9A9488" }}>
-          Obrigado pela honestidade. Esse tipo de feedback é raro e valioso.
+          Thank you for your honesty. This kind of feedback is rare and valuable.
         </p>
 
         <Link
@@ -33,7 +33,7 @@ export default function ObrigadoPage() {
           className="inline-block text-sm font-medium px-6 py-3 rounded-[12px] transition-opacity"
           style={{ backgroundColor: "#1A1916", color: "#F5F0E8", border: "1px solid #2E2C28" }}
         >
-          ← Voltar ao início
+          ← Back to home
         </Link>
       </div>
     </main>

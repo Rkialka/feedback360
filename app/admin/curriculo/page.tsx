@@ -16,33 +16,33 @@ type ItemMeta = { key: string; label: string; description: string };
 
 const sections: { title: string; items: ItemMeta[] }[] = [
   {
-    title: "Competências declaradas",
+    title: "Stated Skills",
     items: [
-      { key: "c1", label: "GTM do zero", description: "Estruturar playbook e pipeline em mercado novo sem apoio de estrutura prévia" },
-      { key: "c2", label: "Vendas enterprise complexas", description: "Conduzir ciclos longos com múltiplos decisores C-level até o fechamento" },
-      { key: "c3", label: "Revenue Operations & Forecasting", description: "Estruturar forecasting, dados e processos de receita" },
-      { key: "c4", label: "Gestão e desenvolvimento de time", description: "Contratar, treinar e coachear AEs e SDRs com consistência" },
-      { key: "c5", label: "Geração de pipeline outbound", description: "Criar demanda do zero sem depender de inbound ou marketing" },
-      { key: "c6", label: "IA aplicada a vendas na prática", description: "Implementar ferramentas de IA no processo comercial, não só no discurso" },
+      { key: "c1", label: "GTM from scratch", description: "Build a playbook and pipeline in a new market with no prior structure or support" },
+      { key: "c2", label: "Complex enterprise sales", description: "Drive long cycles with multiple C-level decision-makers through to close" },
+      { key: "c3", label: "Revenue Operations & Forecasting", description: "Structure forecasting, data, and revenue processes" },
+      { key: "c4", label: "Team building & development", description: "Hire, train, and coach AEs and SDRs consistently" },
+      { key: "c5", label: "Outbound pipeline generation", description: "Create demand from zero without relying on inbound or marketing" },
+      { key: "c6", label: "AI applied to sales in practice", description: "Implement AI tools in the sales process — not just in the pitch" },
     ],
   },
   {
-    title: "Realizações e histórico",
+    title: "Achievements & Track Record",
     items: [
-      { key: "r1", label: "Primeiro hire que abre mercado inteiro", description: "Ser o único comercial e construir a operação legal, financeira e comercial do zero" },
-      { key: "r2", label: "Fechamentos com contas enterprise de grande porte", description: "Deals com Magalu, Amazon BR, Shopee, Riot Games, WeWork, P&G, DuPont" },
-      { key: "r3", label: "Crescimento acelerado de receita em janelas curtas", description: "Escalar número significativamente em poucos meses" },
-      { key: "r4", label: "Liderança de times de AEs sênior", description: "Gerir vendedores com cotas individuais em ambiente de alta pressão" },
-      { key: "r5", label: "Referência em vendas B2B com IA no Brasil", description: "Livro, ensino e posicionamento como thought leader no tema" },
+      { key: "r1", label: "First hire who builds the entire market", description: "Being the sole commercial hire and building the legal, financial, and sales operation from scratch" },
+      { key: "r2", label: "Enterprise closings with major accounts", description: "Deals with Magalu, Amazon BR, Shopee, Riot Games, WeWork, P&G, DuPont" },
+      { key: "r3", label: "Accelerated revenue growth in short windows", description: "Scaling numbers significantly in a matter of months" },
+      { key: "r4", label: "Leading senior AE teams", description: "Managing quota-carrying reps in a high-pressure environment" },
+      { key: "r5", label: "Reference in B2B sales with AI in Brazil", description: "Book, teaching, and positioning as a thought leader on the topic" },
     ],
   },
   {
-    title: "Perfil e fit",
+    title: "Profile & Fit",
     items: [
-      { key: "p1", label: "Opera melhor em construção (0→1) do que em escala", description: "Prospera criando do zero mais do que otimizando operação que já existe" },
-      { key: "p2", label: "Mais IC ou liderança de time pequeno do que VP de grande estrutura", description: "Performa melhor como executor do que gestor de muitas camadas" },
-      { key: "p3", label: "Comunica bem com compradores C-level", description: "Traduz complexidade para linguagem de negócio para CEOs, CFOs e CTOs" },
-      { key: "p4", label: "Mais estratégico do que operacional", description: "Pensa mais em sistema e estrutura do que em execução tática do dia a dia" },
+      { key: "p1", label: "Thrives in 0→1 more than in scaling", description: "Better at building from scratch than optimizing an existing operation" },
+      { key: "p2", label: "Better as IC or small team lead than VP of a large org", description: "Performs better as an executor than as a multi-layer manager" },
+      { key: "p3", label: "Communicates well with C-level buyers", description: "Translates complexity into business language for CEOs, CFOs, and CTOs" },
+      { key: "p4", label: "More strategic than operational", description: "Thinks more in systems and structure than in day-to-day tactical execution" },
     ],
   },
 ];
@@ -84,7 +84,7 @@ function overallAvg(evals: Evaluation[]): number {
 
 function formatDate(iso: string): string {
   const d = new Date(iso);
-  return d.toLocaleDateString("pt-BR", { day: "2-digit", month: "2-digit", year: "numeric", hour: "2-digit", minute: "2-digit" });
+  return d.toLocaleDateString("en-US", { month: "2-digit", day: "2-digit", year: "numeric", hour: "2-digit", minute: "2-digit" });
 }
 
 export default function AdminCurriculoPage() {
@@ -102,14 +102,14 @@ export default function AdminCurriculoPage() {
         if (data.error) { setError(data.error); return; }
         setEvals(data.data || []);
       })
-      .catch(() => setError("Erro ao carregar dados"))
+      .catch(() => setError("Error loading data"))
       .finally(() => setLoading(false));
   }, [router]);
 
   if (loading) {
     return (
       <div className="flex items-center justify-center min-h-[60vh]" style={{ color: "#9A9488" }}>
-        Carregando...
+        Loading...
       </div>
     );
   }
@@ -135,7 +135,7 @@ export default function AdminCurriculoPage() {
   return (
     <main className="px-4 py-8 max-w-3xl mx-auto" style={{ backgroundColor: "#0E0C08" }}>
       <h1 className="text-xl font-bold mb-6" style={{ color: "#F5F0E8" }}>
-        Avaliações de currículo
+        Resume Evaluations
       </h1>
 
       {/* Stats cards */}
@@ -145,13 +145,13 @@ export default function AdminCurriculoPage() {
           <p className="text-2xl font-bold" style={{ color: "#F5F0E8" }}>{total}</p>
         </div>
         <div className="rounded-[12px] border p-4" style={{ backgroundColor: "#1A1916", borderColor: "#2E2C28" }}>
-          <p className="text-xs mb-1" style={{ color: "#9A9488" }}>Média geral</p>
+          <p className="text-xs mb-1" style={{ color: "#9A9488" }}>Overall avg</p>
           <p className="text-2xl font-bold" style={{ color: total > 0 ? scoreColor(overall) : "#5C5A54" }}>
             {total > 0 ? overall : "—"}
           </p>
         </div>
         <div className="rounded-[12px] border p-4" style={{ backgroundColor: "#1A1916", borderColor: "#2E2C28" }}>
-          <p className="text-xs mb-1" style={{ color: "#9A9488" }}>Item mais baixo</p>
+          <p className="text-xs mb-1" style={{ color: "#9A9488" }}>Lowest item</p>
           {total > 0 ? (
             <>
               <p className="text-xl font-bold" style={{ color: scoreColor(lowest.avg) }}>{lowest.avg}</p>
@@ -160,7 +160,7 @@ export default function AdminCurriculoPage() {
           ) : <p className="text-xl font-bold" style={{ color: "#5C5A54" }}>—</p>}
         </div>
         <div className="rounded-[12px] border p-4" style={{ backgroundColor: "#1A1916", borderColor: "#2E2C28" }}>
-          <p className="text-xs mb-1" style={{ color: "#9A9488" }}>Item mais alto</p>
+          <p className="text-xs mb-1" style={{ color: "#9A9488" }}>Highest item</p>
           {total > 0 ? (
             <>
               <p className="text-xl font-bold" style={{ color: scoreColor(highest.avg) }}>{highest.avg}</p>
@@ -220,7 +220,7 @@ export default function AdminCurriculoPage() {
           style={{ color: "#E84A1C" }}
         >
           <span>{expanded ? "▼" : "▶"}</span>
-          Ver todas as respostas individuais ({total})
+          View all individual responses ({total})
         </button>
 
         {expanded && total > 0 && (
@@ -228,7 +228,7 @@ export default function AdminCurriculoPage() {
             {evals.map((e, i) => (
               <div key={e.id} className="rounded-[12px] border p-4" style={{ backgroundColor: "#1A1916", borderColor: "#2E2C28" }}>
                 <div className="flex items-center justify-between mb-3">
-                  <span className="text-xs" style={{ color: "#9A9488" }}>Resposta #{total - i}</span>
+                  <span className="text-xs" style={{ color: "#9A9488" }}>Response #{total - i}</span>
                   <span className="text-xs" style={{ color: "#5C5A54" }}>{formatDate(e.created_at)}</span>
                 </div>
                 <div className="grid grid-cols-3 gap-2 sm:grid-cols-5">
@@ -258,7 +258,7 @@ export default function AdminCurriculoPage() {
         )}
 
         {expanded && total === 0 && (
-          <p className="text-sm" style={{ color: "#5C5A54" }}>Nenhuma resposta ainda.</p>
+          <p className="text-sm" style={{ color: "#5C5A54" }}>No responses yet.</p>
         )}
       </div>
 
@@ -266,7 +266,7 @@ export default function AdminCurriculoPage() {
       {comments.length > 0 && (
         <div>
           <h2 className="text-sm font-semibold mb-3 pb-2 border-b" style={{ color: "#F5F0E8", borderColor: "#2E2C28" }}>
-            Observações livres ({comments.length})
+            Free comments ({comments.length})
           </h2>
           <div className="flex flex-col gap-3">
             {comments.map((e) => (

@@ -11,33 +11,33 @@ type SliderItem = {
 
 const sections: { title: string; items: SliderItem[] }[] = [
   {
-    title: "Competências declaradas",
+    title: "Stated Skills",
     items: [
-      { key: "c1", label: "GTM do zero", description: "Estruturar playbook e pipeline em mercado novo sem apoio de estrutura prévia" },
-      { key: "c2", label: "Vendas enterprise complexas", description: "Conduzir ciclos longos com múltiplos decisores C-level até o fechamento" },
-      { key: "c3", label: "Revenue Operations & Forecasting", description: "Estruturar forecasting, dados e processos de receita" },
-      { key: "c4", label: "Gestão e desenvolvimento de time", description: "Contratar, treinar e coachear AEs e SDRs com consistência" },
-      { key: "c5", label: "Geração de pipeline outbound", description: "Criar demanda do zero sem depender de inbound ou marketing" },
-      { key: "c6", label: "IA aplicada a vendas na prática", description: "Implementar ferramentas de IA no processo comercial, não só no discurso" },
+      { key: "c1", label: "GTM from scratch", description: "Build a playbook and pipeline in a new market with no prior structure or support" },
+      { key: "c2", label: "Complex enterprise sales", description: "Drive long cycles with multiple C-level decision-makers through to close" },
+      { key: "c3", label: "Revenue Operations & Forecasting", description: "Structure forecasting, data, and revenue processes" },
+      { key: "c4", label: "Team building & development", description: "Hire, train, and coach AEs and SDRs consistently" },
+      { key: "c5", label: "Outbound pipeline generation", description: "Create demand from zero without relying on inbound or marketing" },
+      { key: "c6", label: "AI applied to sales in practice", description: "Implement AI tools in the sales process — not just in the pitch" },
     ],
   },
   {
-    title: "Realizações e histórico",
+    title: "Achievements & Track Record",
     items: [
-      { key: "r1", label: "Primeiro hire que abre mercado inteiro", description: "Ser o único comercial e construir a operação legal, financeira e comercial do zero" },
-      { key: "r2", label: "Fechamentos com contas enterprise de grande porte", description: "Deals com Magalu, Amazon BR, Shopee, Riot Games, WeWork, P&G, DuPont" },
-      { key: "r3", label: "Crescimento acelerado de receita em janelas curtas", description: "Escalar número significativamente em poucos meses" },
-      { key: "r4", label: "Liderança de times de AEs sênior", description: "Gerir vendedores com cotas individuais em ambiente de alta pressão" },
-      { key: "r5", label: "Referência em vendas B2B com IA no Brasil", description: "Livro, ensino e posicionamento como thought leader no tema" },
+      { key: "r1", label: "First hire who builds the entire market", description: "Being the sole commercial hire and building the legal, financial, and sales operation from scratch" },
+      { key: "r2", label: "Enterprise closings with major accounts", description: "Deals with Magalu, Amazon BR, Shopee, Riot Games, WeWork, P&G, DuPont" },
+      { key: "r3", label: "Accelerated revenue growth in short windows", description: "Scaling numbers significantly in a matter of months" },
+      { key: "r4", label: "Leading senior AE teams", description: "Managing quota-carrying reps in a high-pressure environment" },
+      { key: "r5", label: "Reference in B2B sales with AI in Brazil", description: "Book, teaching, and positioning as a thought leader on the topic" },
     ],
   },
   {
-    title: "Perfil e fit",
+    title: "Profile & Fit",
     items: [
-      { key: "p1", label: "Opera melhor em construção (0→1) do que em escala", description: "Prospera criando do zero mais do que otimizando operação que já existe" },
-      { key: "p2", label: "Mais IC ou liderança de time pequeno do que VP de grande estrutura", description: "Performa melhor como executor do que gestor de muitas camadas" },
-      { key: "p3", label: "Comunica bem com compradores C-level", description: "Traduz complexidade para linguagem de negócio para CEOs, CFOs e CTOs" },
-      { key: "p4", label: "Mais estratégico do que operacional", description: "Pensa mais em sistema e estrutura do que em execução tática do dia a dia" },
+      { key: "p1", label: "Thrives in 0→1 more than in scaling", description: "Better at building from scratch than optimizing an existing operation" },
+      { key: "p2", label: "Better as IC or small team lead than VP of a large org", description: "Performs better as an executor than as a multi-layer manager" },
+      { key: "p3", label: "Communicates well with C-level buyers", description: "Translates complexity into business language for CEOs, CFOs, and CTOs" },
+      { key: "p4", label: "More strategic than operational", description: "Thinks more in systems and structure than in day-to-day tactical execution" },
     ],
   },
 ];
@@ -73,14 +73,14 @@ export default function CurriculoPage() {
 
       if (!res.ok) {
         const data = await res.json();
-        setError(data.error || "Erro ao enviar avaliação");
+        setError(data.error || "Error submitting evaluation");
         setLoading(false);
         return;
       }
 
       router.push("/obrigado");
     } catch {
-      setError("Erro de conexão. Tente novamente.");
+      setError("Connection error. Please try again.");
       setLoading(false);
     }
   };
@@ -89,12 +89,12 @@ export default function CurriculoPage() {
     <main className="min-h-screen px-4 py-12" style={{ backgroundColor: "#0E0C08" }}>
       <div className="max-w-2xl mx-auto">
         <div className="mb-8">
-          <a href="/" className="text-sm" style={{ color: "#9A9488" }}>← Voltar</a>
+          <a href="/" className="text-sm" style={{ color: "#9A9488" }}>← Back</a>
           <h1 className="text-2xl font-bold mt-4 mb-1" style={{ color: "#F5F0E8" }}>
-            Avaliação de currículo
+            Resume Evaluation
           </h1>
           <p className="text-sm" style={{ color: "#9A9488" }}>
-            Para cada item, arraste o slider para indicar o quanto você reconhece essa afirmação como verdadeira, com base na sua experiência com o Renato.
+            For each item, drag the slider to indicate how much you recognize this as true, based on your experience with Renato.
           </p>
         </div>
 
@@ -135,8 +135,8 @@ export default function CurriculoPage() {
                         style={{ accentColor: "#E84A1C", height: "44px", cursor: "pointer" }}
                       />
                       <div className="flex justify-between mt-1">
-                        <span className="text-xs" style={{ color: "#5C5A54" }}>Não reconheço</span>
-                        <span className="text-xs" style={{ color: "#5C5A54" }}>100% verdade</span>
+                        <span className="text-xs" style={{ color: "#5C5A54" }}>Don&apos;t recognize</span>
+                        <span className="text-xs" style={{ color: "#5C5A54" }}>100% true</span>
                       </div>
                     </div>
                   </div>
@@ -147,14 +147,14 @@ export default function CurriculoPage() {
 
           <div className="mb-8">
             <label className="block text-sm font-medium mb-2" style={{ color: "#F5F0E8" }}>
-              Observação livre{" "}
-              <span className="font-normal" style={{ color: "#5C5A54" }}>(opcional)</span>
+              Free comment{" "}
+              <span className="font-normal" style={{ color: "#5C5A54" }}>(optional)</span>
             </label>
             <textarea
               value={comment}
               onChange={(e) => setComment(e.target.value)}
               rows={4}
-              placeholder="Algum comentário adicional sobre o currículo ou a avaliação..."
+              placeholder="Any additional comments about the resume or this evaluation..."
               className="w-full rounded-[12px] border px-4 py-3 text-sm resize-none focus:outline-none focus:ring-1"
               style={{
                 backgroundColor: "#1A1916",
@@ -174,7 +174,7 @@ export default function CurriculoPage() {
             className="w-full rounded-[12px] py-3 text-sm font-semibold transition-opacity disabled:opacity-60"
             style={{ backgroundColor: "#E84A1C", color: "#F5F0E8" }}
           >
-            {loading ? "Enviando..." : "Enviar avaliação"}
+            {loading ? "Submitting..." : "Submit evaluation"}
           </button>
         </form>
       </div>

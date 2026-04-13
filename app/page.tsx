@@ -9,7 +9,7 @@ export default function Home() {
             Renato Kialka
           </h1>
           <p className="text-base" style={{ color: "#9A9488" }}>
-            Escolha o tipo de avaliação que deseja fazer
+            Choose the type of evaluation you want to give
           </p>
         </div>
 
@@ -26,15 +26,15 @@ export default function Home() {
                   </svg>
                 </div>
                 <h2 className="text-lg font-semibold mb-2" style={{ color: "#F5F0E8" }}>
-                  Avaliação de currículo
+                  Resume Evaluation
                 </h2>
                 <p className="text-sm leading-relaxed" style={{ color: "#9A9488" }}>
-                  Avalie as competências, realizações e perfil descritos no currículo do Renato com base na sua experiência com ele.
+                  Rate the skills, achievements, and profile described in Renato&apos;s resume based on your experience working with him.
                 </p>
               </div>
               <div className="mt-6 flex items-center justify-between">
-                <span className="text-xs" style={{ color: "#5C5A54" }}>~3 minutos</span>
-                <span className="text-sm font-medium" style={{ color: "#E84A1C" }}>Avaliar →</span>
+                <span className="text-xs" style={{ color: "#5C5A54" }}>~3 minutes</span>
+                <span className="text-sm font-medium" style={{ color: "#E84A1C" }}>Evaluate →</span>
               </div>
             </div>
           </Link>
@@ -51,22 +51,22 @@ export default function Home() {
                   </svg>
                 </div>
                 <h2 className="text-lg font-semibold mb-2" style={{ color: "#F5F0E8" }}>
-                  Feedback 360
+                  360 Feedback
                 </h2>
                 <p className="text-sm leading-relaxed" style={{ color: "#9A9488" }}>
-                  Compartilhe sua percepção honesta sobre os pontos fortes, áreas de melhoria e o ambiente ideal para o Renato.
+                  Share your honest perspective on Renato&apos;s strengths, areas for improvement, and ideal environment.
                 </p>
               </div>
               <div className="mt-6 flex items-center justify-between">
-                <span className="text-xs" style={{ color: "#5C5A54" }}>~5 minutos</span>
-                <span className="text-sm font-medium" style={{ color: "#E84A1C" }}>Responder →</span>
+                <span className="text-xs" style={{ color: "#5C5A54" }}>~5 minutes</span>
+                <span className="text-sm font-medium" style={{ color: "#E84A1C" }}>Respond →</span>
               </div>
             </div>
           </Link>
         </div>
 
         <p className="text-center text-xs mt-8" style={{ color: "#5C5A54" }}>
-          Respostas 100% anônimas. Nenhum dado de identificação é coletado.
+          100% anonymous. No identifying data is collected.
         </p>
       </div>
     </main>

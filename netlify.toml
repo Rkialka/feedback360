@@ -7,3 +7,10 @@
 
 [build.environment]
   NEXT_TELEMETRY_DISABLED = "1"
+
+
+[[redirects]]
+  from = "/finance/*"
+    to = "https://financeiro-kialka.netlify.app/:splat"
+      status = 200
+        force = true

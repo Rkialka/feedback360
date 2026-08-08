@@ -1,3 +1,22 @@
+# DESATIVADO (08/08/2026)
+
+Este projeto nunca funcionou de verdade em produção: a credencial do
+Supabase estava com placeholder (nunca foi configurada com valor real)
+e a tabela `feedback_360` nunca chegou a ser criada em nenhum banco.
+Confirmado 0 registros gravados. Ver extração completa em
+`export-backup/README-extracao-2026-08-08.md`.
+
+O site standalone deste repo não existe mais como projeto ativo na
+Netlify (não aparece na lista de sites da conta). A funcionalidade de
+feedback 360 que rodava embutida em `admin.kialka.com.br/feedback`
+(dentro do projeto `kialka-admin`) também foi removida e o deploy
+publicado em 08/08/2026.
+
+Este repositório fica só como histórico. Nada precisa ser feito aqui
+a menos que se decida apagar o repo do GitHub também.
+
+---
+
 This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
 
 ## Getting Started
